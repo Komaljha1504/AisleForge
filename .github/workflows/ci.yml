@@ -158,27 +158,30 @@ jobs:
     permissions:
       contents: read
       packages: write
+    env:
+      # Registry repository names must be lowercase; the GitHub owner name is not.
+      REGISTRY: ghcr.io/komaljha1504
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
       - name: Build images (immutable tag = commit SHA)
         run: |
           for t in api worker web; do
-            docker build --target "$t" -t "ghcr.io/${{ github.repository_owner }}/aisleforge-$t:${{ github.sha }}" .
+            docker build --target "$t" -t "$REGISTRY/aisleforge-$t:${{ github.sha }}" .
           done
       - name: Scan images (critical vulnerabilities fail the build)
         run: |
           for t in api worker web; do
             docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1 image \
               --exit-code 1 --severity CRITICAL --ignore-unfixed --no-progress \
-              "ghcr.io/${{ github.repository_owner }}/aisleforge-$t:${{ github.sha }}"
+              "$REGISTRY/aisleforge-$t:${{ github.sha }}"
           done
       - name: Verify non-root users
         run: |
-          for t in api worker; do test "$(docker run --rm --entrypoint id ghcr.io/${{ github.repository_owner }}/aisleforge-$t:${{ github.sha }} -u)" != 0; done
-          test "$(docker run --rm --entrypoint id ghcr.io/${{ github.repository_owner }}/aisleforge-web:${{ github.sha }} -u)" != 0
+          for t in api worker; do test "$(docker run --rm --entrypoint id $REGISTRY/aisleforge-$t:${{ github.sha }} -u)" != 0; done
+          test "$(docker run --rm --entrypoint id $REGISTRY/aisleforge-web:${{ github.sha }} -u)" != 0
       - name: Push (manual opt-in only)
         if: github.event_name == 'workflow_dispatch' && inputs.push
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          for t in api worker web; do docker push "ghcr.io/${{ github.repository_owner }}/aisleforge-$t:${{ github.sha }}"; done
+          for t in api worker web; do docker push "$REGISTRY/aisleforge-$t:${{ github.sha }}"; done
