@@ -11,7 +11,7 @@ Code existing is never enough for VERIFIED. Completion is measured per requireme
 relative to `audit/test-results/` unless stated otherwise. `dev-evidence-2026-11-22/` holds development-run evidence
 copied from `%TEMP%`; `phase10/` holds the final official run.
 
-Baseline taken 2026-11-22 (start of the completion directive). **Last update: 2026-11-24, after the Phase 10 final run.**
+Baseline taken 2026-11-22 (start of the completion directive). **Last update: 2026-12-07, after the first CI runs on GitHub.**
 
 ## Phase 0 — Audit and design
 
@@ -77,28 +77,28 @@ Baseline taken 2026-11-22 (start of the completion directive). **Last update: 20
 
 ## Phase 4 — Offline-first employee PWA
 
-| ID    | Requirement                                                                     | Status                     | Evidence / notes                                                                                          |
-| ----- | ------------------------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------- |
-| R4.1  | Employee login in the PWA                                                       | VERIFIED                   | e2e (all browser tests log in through the UI)                                                             |
-| R4.2  | Store-scoped task list                                                          | VERIFIED                   | `picking-sync.test.ts` (store isolation), e2e                                                             |
-| R4.3  | Task claiming with leases; reservations kept alive while leased                 | VERIFIED                   | `picking-sync.test.ts`                                                                                    |
-| R4.4  | Picking workflow with route display                                             | IMPLEMENTED — NOT VERIFIED | picking workflow verified (e2e); the route map is rendered but **no test asserts it**                     |
-| R4.5  | Scanning (simulated: typed/pasted SKU) + quantity confirmation                  | VERIFIED                   | e2e offline (`Scan or type SKU`)                                                                          |
-| R4.6  | Short-pick handling                                                             | VERIFIED                   | e2e offline (MILK-1L: picked 1, short 2)                                                                  |
-| R4.7  | Task completion                                                                 | VERIFIED                   | e2e offline, kind                                                                                         |
-| R4.8  | IndexedDB operation log; atomic state + op append                               | VERIFIED                   | e2e offline (survives a real browser restart)                                                             |
-| R4.9  | Device id, op ids, per-device sequence numbers                                  | VERIFIED                   | `picking-sync.test.ts`, I7                                                                                |
-| R4.10 | Idempotent sync endpoint (applied/duplicate/rejected/retry), I7                 | VERIFIED                   | `picking-sync.test.ts` (8 tests)                                                                          |
-| R4.11 | Conflict detection + supervisor review of rejected ops                          | VERIFIED                   | e2e "task reassigned while the picker was offline"                                                        |
-| R4.12 | Service Worker + app-shell caching; offline restart                             | VERIFIED                   | e2e offline restart (persistent profile)                                                                  |
-| R4.13 | Sync status UI (online, pending, last sync, rejected)                           | IMPLEMENTED — NOT VERIFIED | online/offline indicator and rejection list asserted; **pending counter and last-sync time not asserted** |
-| R4.14 | Multi-tab coordination (Web Locks / BroadcastChannel)                           | VERIFIED                   | e2e two tabs                                                                                              |
-| R4.15 | Shared-device logout/login safety                                               | VERIFIED                   | e2e shared device (a security defect found and fixed)                                                     |
-| R4.16 | Storage quota handling                                                          | IMPLEMENTED — NOT VERIFIED | `StorageFullError` path exists; **no test fills the quota**                                               |
-| R4.17 | Expired-lease / reassigned-task handling                                        | VERIFIED                   | `picking-sync.test.ts`, e2e                                                                               |
-| R4.18 | Customer order placement + status UI                                            | VERIFIED                   | e2e customer                                                                                              |
-| R4.19 | Supervisor and admin UIs (inventory, review, users, diagnostics, dead letters)  | VERIFIED                   | e2e supervisor (restock reaches the ledger), admin (diagnostics, dead letters, users)                     |
-| R4.20 | Playwright: cookies, CSRF, refresh rotation, offline persistence, sync, restart | VERIFIED                   | 8 Playwright tests (`dev-evidence-2026-11-22/phase4/`, `phase10/`)                                        |
+| ID    | Requirement                                                                     | Status                     | Evidence / notes                                                                                                                |
+| ----- | ------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| R4.1  | Employee login in the PWA                                                       | VERIFIED                   | e2e (all browser tests log in through the UI)                                                                                   |
+| R4.2  | Store-scoped task list                                                          | VERIFIED                   | `picking-sync.test.ts` (store isolation), e2e                                                                                   |
+| R4.3  | Task claiming with leases; reservations kept alive while leased                 | VERIFIED                   | `picking-sync.test.ts`                                                                                                          |
+| R4.4  | Picking workflow with route display                                             | IMPLEMENTED — NOT VERIFIED | picking workflow verified (e2e); the route map is rendered but **no test asserts it**                                           |
+| R4.5  | Scanning (simulated: typed/pasted SKU) + quantity confirmation                  | VERIFIED                   | e2e offline (`Scan or type SKU`)                                                                                                |
+| R4.6  | Short-pick handling                                                             | VERIFIED                   | e2e offline (MILK-1L: picked 1, short 2)                                                                                        |
+| R4.7  | Task completion                                                                 | VERIFIED                   | e2e offline, kind                                                                                                               |
+| R4.8  | IndexedDB operation log; atomic state + op append                               | VERIFIED                   | e2e offline (survives a real browser restart)                                                                                   |
+| R4.9  | Device id, op ids, per-device sequence numbers                                  | VERIFIED                   | `picking-sync.test.ts`, I7                                                                                                      |
+| R4.10 | Idempotent sync endpoint (applied/duplicate/rejected/retry), I7                 | VERIFIED                   | `picking-sync.test.ts` (8 tests)                                                                                                |
+| R4.11 | Conflict detection + supervisor review of rejected ops                          | VERIFIED                   | e2e "task reassigned while the picker was offline"                                                                              |
+| R4.12 | Service Worker + app-shell caching; offline restart                             | VERIFIED                   | e2e offline restart (persistent profile)                                                                                        |
+| R4.13 | Sync status UI (online, pending, last sync, rejected)                           | IMPLEMENTED — NOT VERIFIED | indicator, rejection list and pending counter asserted; **last-sync assertion added, blocked by the e2e restart failure on CI** |
+| R4.14 | Multi-tab coordination (Web Locks / BroadcastChannel)                           | VERIFIED                   | e2e two tabs                                                                                                                    |
+| R4.15 | Shared-device logout/login safety                                               | VERIFIED                   | e2e shared device (a security defect found and fixed)                                                                           |
+| R4.16 | Storage quota handling                                                          | IMPLEMENTED — NOT VERIFIED | `StorageFullError` path exists; **no test fills the quota**                                                                     |
+| R4.17 | Expired-lease / reassigned-task handling                                        | VERIFIED                   | `picking-sync.test.ts`, e2e                                                                                                     |
+| R4.18 | Customer order placement + status UI                                            | VERIFIED                   | e2e customer                                                                                                                    |
+| R4.19 | Supervisor and admin UIs (inventory, review, users, diagnostics, dead letters)  | VERIFIED                   | e2e supervisor (restock reaches the ledger), admin (diagnostics, dead letters, users)                                           |
+| R4.20 | Playwright: cookies, CSRF, refresh rotation, offline persistence, sync, restart | VERIFIED                   | 8 Playwright tests (`dev-evidence-2026-11-22/phase4/`, `phase10/`)                                                              |
 
 ## Phase 5 — Route optimization
 
@@ -135,14 +135,14 @@ Baseline taken 2026-11-22 (start of the completion directive). **Last update: 20
 
 ## Phase 8 — Docker, CI/CD and hardening
 
-| ID   | Requirement                                                                                              | Status                     | Evidence / notes                                                                                                                                  |
-| ---- | -------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R8.1 | Git repository                                                                                           | IMPLEMENTED — NOT VERIFIED | initialized; **no commits** (commits only on the user's instruction)                                                                              |
-| R8.2 | Multi-stage, non-root Dockerfiles (API, worker, PWA) with health checks                                  | VERIFIED                   | built and run on Compose and kind (numeric non-root uids)                                                                                         |
-| R8.3 | Full Compose stack: resource limits, volumes, migrations job, secrets via env/files                      | VERIFIED                   | compose smoke 10/10 (`phase8/compose-smoke*`)                                                                                                     |
-| R8.4 | Clean startup and graceful shutdown verified (SIGTERM in Linux)                                          | VERIFIED                   | `phase8/sigterm-*`                                                                                                                                |
-| R8.5 | Backup and restore scripts, tested                                                                       | VERIFIED                   | `phase8/backup-restore*` (Compose), kind in-cluster backup/restore                                                                                |
-| R8.6 | GitHub Actions: lint, typecheck, unit/db/kafka tests, build, dependency + image scanning, immutable tags | IMPLEMENTED — NOT VERIFIED | workflow validated with actionlint; every job's commands ran locally. **It has never run on GitHub**: that needs a push, which was not authorized |
+| ID   | Requirement                                                                                              | Status                     | Evidence / notes                                                                                                                                         |
+| ---- | -------------------------------------------------------------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R8.1 | Git repository                                                                                           | VERIFIED                   | committed and pushed to GitHub; CI runs on pull requests (2026-12-07)                                                                                    |
+| R8.2 | Multi-stage, non-root Dockerfiles (API, worker, PWA) with health checks                                  | VERIFIED                   | built and run on Compose and kind (numeric non-root uids)                                                                                                |
+| R8.3 | Full Compose stack: resource limits, volumes, migrations job, secrets via env/files                      | VERIFIED                   | compose smoke 10/10 (`phase8/compose-smoke*`)                                                                                                            |
+| R8.4 | Clean startup and graceful shutdown verified (SIGTERM in Linux)                                          | VERIFIED                   | `phase8/sigterm-*`                                                                                                                                       |
+| R8.5 | Backup and restore scripts, tested                                                                       | VERIFIED                   | `phase8/backup-restore*` (Compose), kind in-cluster backup/restore                                                                                       |
+| R8.6 | GitHub Actions: lint, typecheck, unit/db/kafka tests, build, dependency + image scanning, immutable tags | IMPLEMENTED — NOT VERIFIED | runs on GitHub since 2026-12-07: helm, unit-db, containers pass; e2e 7/8; static fails at the audit (node-tar); images skipped. `sprint1-ci-2026-12-07/` |
 
 ## Phase 9 — Kubernetes and Helm
 
@@ -162,13 +162,13 @@ Baseline taken 2026-11-22 (start of the completion directive). **Last update: 20
 
 ## Summary
 
-Recounted by script after the Phase 10 final run (2026-11-24).
+Recounted by script on 2026-12-07 (Sprint 1: R8.1 now VERIFIED).
 
-| Count                                                | Value                                                                                                                   |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Requirements listed                                  | 92                                                                                                                      |
-| VERIFIED                                             | 85                                                                                                                      |
-| IMPLEMENTED — NOT VERIFIED                           | 5 (R4.4 route-map display, R4.13 sync counters, R4.16 quota handling, R8.1 no commits yet, R8.6 CI never run on GitHub) |
-| IN PROGRESS / NOT STARTED / BLOCKED                  | 0                                                                                                                       |
-| DEFERRED (with justification)                        | 2 (R5.6 OR-Tools batching, R6.4b E5/E6/E7 not executed)                                                                 |
-| **Requirement-level completion (VERIFIED ÷ listed)** | **92 %** (85 / 92)                                                                                                      |
+| Count                                                | Value                                                                                                     |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Requirements listed                                  | 92                                                                                                        |
+| VERIFIED                                             | 86                                                                                                        |
+| IMPLEMENTED — NOT VERIFIED                           | 4 (R4.4 route-map display, R4.13 last-sync time, R4.16 quota handling, R8.6 CI not fully green on GitHub) |
+| IN PROGRESS / NOT STARTED / BLOCKED                  | 0                                                                                                         |
+| DEFERRED (with justification)                        | 2 (R5.6 OR-Tools batching, R6.4b E5/E6/E7 not executed)                                                   |
+| **Requirement-level completion (VERIFIED ÷ listed)** | **93 %** (86 / 92)                                                                                        |

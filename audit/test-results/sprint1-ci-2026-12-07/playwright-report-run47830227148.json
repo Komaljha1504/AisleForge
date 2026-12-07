@@ -1,0 +1,387 @@
+{
+  "config": {
+    "configFile": "/home/runner/work/AisleForge/AisleForge/playwright.config.ts",
+    "rootDir": "/home/runner/work/AisleForge/AisleForge/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/runner/work/AisleForge/AisleForge/tests/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/tmp/aisleforge-e2e/report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/tmp/aisleforge-e2e/playwright-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/runner/work/AisleForge/AisleForge/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "version": "1.49.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "auth.spec.ts",
+      "file": "auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "refresh cookie flags, HttpOnly, rotation on reload, CSRF and reuse detection in a real browser",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 1315,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T13:25:35.771Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d748ac400d08b85935ef-30bb6a8b4b807f129389",
+          "file": "auth.spec.ts",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "offline.spec.ts",
+      "file": "offline.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "offline picking survives a real browser restart and synchronizes exactly once",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "failed",
+                  "duration": 63213,
+                  "error": {
+                    "message": "Error: Timeout 60000ms exceeded while waiting on the predicate",
+                    "stack": "Error: Timeout 60000ms exceeded while waiting on the predicate\n    at /home/runner/work/AisleForge/AisleForge/tests/e2e/offline.spec.ts:99:3",
+                    "location": {
+                      "file": "/home/runner/work/AisleForge/AisleForge/tests/e2e/offline.spec.ts",
+                      "column": 3,
+                      "line": 99
+                    },
+                    "snippet": "\u001b[0m \u001b[90m  97 |\u001b[39m   \u001b[36mconst\u001b[39m reconnectedAt \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m;\u001b[39m\n \u001b[90m  98 |\u001b[39m   \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  99 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m pendingCount(page)\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m60\u001b[39m_000 })\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 100 |\u001b[39m   \u001b[90m// Sync status UI: the counter reads \"0 pending\", and the last-sync time belongs to this sync. A sync from before\u001b[39m\n \u001b[90m 101 |\u001b[39m   \u001b[90m// the outage would be older than the time since reconnecting; \"never\" fails the pattern.\u001b[39m\n \u001b[90m 102 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'pending-count'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'0 pending'\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/AisleForge/AisleForge/tests/e2e/offline.spec.ts",
+                        "column": 3,
+                        "line": 99
+                      },
+                      "message": "Error: Timeout 60000ms exceeded while waiting on the predicate\n\n\u001b[0m \u001b[90m  97 |\u001b[39m   \u001b[36mconst\u001b[39m reconnectedAt \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m;\u001b[39m\n \u001b[90m  98 |\u001b[39m   \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  99 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m pendingCount(page)\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m60\u001b[39m_000 })\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 100 |\u001b[39m   \u001b[90m// Sync status UI: the counter reads \"0 pending\", and the last-sync time belongs to this sync. A sync from before\u001b[39m\n \u001b[90m 101 |\u001b[39m   \u001b[90m// the outage would be older than the time since reconnecting; \"never\" fails the pattern.\u001b[39m\n \u001b[90m 102 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'pending-count'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'0 pending'\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m\n    at /home/runner/work/AisleForge/AisleForge/tests/e2e/offline.spec.ts:99:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T13:25:37.221Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/aisleforge-e2e/playwright-output/offline-offline-picking-su-65434-d-synchronizes-exactly-once-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/aisleforge-e2e/playwright-output/offline-offline-picking-su-65434-d-synchronizes-exactly-once-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/aisleforge-e2e/playwright-output/offline-offline-picking-su-65434-d-synchronizes-exactly-once-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/AisleForge/AisleForge/tests/e2e/offline.spec.ts",
+                    "column": 3,
+                    "line": 99
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "586fc5283fd8ec7c7982-3ade761b911d972954df",
+          "file": "offline.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "a task reassigned while the picker was offline: the pick is rejected, shown to picker and supervisor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 1903,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T13:26:41.214Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "586fc5283fd8ec7c7982-bddbb7a5529f8741148a",
+          "file": "offline.spec.ts",
+          "line": 145,
+          "column": 1
+        },
+        {
+          "title": "shared device: queued work stays with its employee and is never sent by another",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 6366,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T13:26:43.206Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "586fc5283fd8ec7c7982-9c646a7b41b2321838e4",
+          "file": "offline.spec.ts",
+          "line": 191,
+          "column": 1
+        },
+        {
+          "title": "two tabs reconnecting at once upload the queue exactly once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 5731,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T13:26:49.577Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "586fc5283fd8ec7c7982-9a7e31f90abe906e8292",
+          "file": "offline.spec.ts",
+          "line": 253,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ui.spec.ts",
+      "file": "ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "customer: shop → place order (stock reserved) → order visible → cancel → task cancelled by the worker",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 961,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T13:26:55.322Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-27dface59b11cc111921",
+          "file": "ui.spec.ts",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "supervisor: store overview, inventory restock reaches the ledger",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 751,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T13:26:56.287Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-602d22b3d3e29cf68ba6",
+          "file": "ui.spec.ts",
+          "line": 67,
+          "column": 1
+        },
+        {
+          "title": "admin: diagnostics show the live worker and Kafka state; dead letters and users pages load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 530,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T13:26:57.042Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-ad9916be0a0bdf5157d0",
+          "file": "ui.spec.ts",
+          "line": 87,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T13:25:31.386Z",
+    "duration": 87135.796,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

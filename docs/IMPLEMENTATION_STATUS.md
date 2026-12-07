@@ -124,19 +124,19 @@ React + Vite + Tailwind PWA (`apps/web`); the server side is in `packages/domain
 and `apps/api/src/routes/picking.ts`. Protocol: ADR-004. The browser tests run Chromium (Playwright) against the real
 stack: embedded PostgreSQL, API and worker processes, Kafka, and `vite preview` of the built PWA.
 
-| Item                                                                                                    | Status      | Evidence                                                       |
-| ------------------------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------- |
-| Pick-task list, lease claim/release, reservations extended while leased                                 | Tested      | `tests/integration/picking-sync.test.ts` (8)                   |
-| Idempotent `/sync` (applied / duplicate / rejected / retry), per-device sequence, I7, 429 load shedding | Tested      | same                                                           |
-| Offline picking, short pick and completion surviving a **real browser restart**, synced exactly once    | Tested      | e2e offline                                                    |
-| Task reassigned while offline → rejection visible to picker and supervisor                              | Tested      | e2e offline                                                    |
-| Shared device: queued work stays with its employee; offline sign-out cannot be resumed by the next user | Tested      | e2e (security defect found and fixed)                          |
-| Two tabs reconnecting at once upload the queue once (Web Locks + BroadcastChannel)                      | Tested      | e2e                                                            |
-| Cookies, CSRF, refresh rotation, reuse detection in Chromium                                            | Tested      | e2e auth                                                       |
-| Customer shop/order/cancel, supervisor overview + restock, admin diagnostics/dead letters/users         | Tested      | e2e ui                                                         |
-| Route map on the pick screen                                                                            | Implemented | rendered; no test asserts it                                   |
-| Sync status: pending counter, last-sync time                                                            | Implemented | the online/offline indicator is asserted; the counters are not |
-| Storage-quota handling (`StorageFullError`)                                                             | Implemented | no test fills the quota                                        |
+| Item                                                                                                    | Status      | Evidence                                                                                                    |
+| ------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
+| Pick-task list, lease claim/release, reservations extended while leased                                 | Tested      | `tests/integration/picking-sync.test.ts` (8)                                                                |
+| Idempotent `/sync` (applied / duplicate / rejected / retry), per-device sequence, I7, 429 load shedding | Tested      | same                                                                                                        |
+| Offline picking, short pick and completion surviving a **real browser restart**, synced exactly once    | Tested      | e2e offline                                                                                                 |
+| Task reassigned while offline → rejection visible to picker and supervisor                              | Tested      | e2e offline                                                                                                 |
+| Shared device: queued work stays with its employee; offline sign-out cannot be resumed by the next user | Tested      | e2e (security defect found and fixed)                                                                       |
+| Two tabs reconnecting at once upload the queue once (Web Locks + BroadcastChannel)                      | Tested      | e2e                                                                                                         |
+| Cookies, CSRF, refresh rotation, reuse detection in Chromium                                            | Tested      | e2e auth                                                                                                    |
+| Customer shop/order/cancel, supervisor overview + restock, admin diagnostics/dead letters/users         | Tested      | e2e ui                                                                                                      |
+| Route map on the pick screen                                                                            | Implemented | rendered; no test asserts it                                                                                |
+| Sync status: pending counter, last-sync time                                                            | Implemented | indicator and pending counter asserted; last-sync assertion added, blocked by the e2e restart failure on CI |
+| Storage-quota handling (`StorageFullError`)                                                             | Implemented | no test fills the quota                                                                                     |
 
 ## Phase 5 — Route optimization — **Tested** (application integration blocked on Phase 2)
 
