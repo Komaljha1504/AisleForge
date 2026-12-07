@@ -187,8 +187,10 @@ Show the README diagram. Say up front what this is not: a production deployment,
 - _Customer:_ place an order.
 - _Supervisor → Inventory:_ `reserved` went up in the same transaction.
 - Explain the guarded `UPDATE … WHERE on_hand - reserved >= qty` (ADR-002).
-- Show T1: 50 buyers race for the last unit, exactly one wins.
-- Show T4: sorted lock order means 0 deadlocks; the negative control produces 55–63.
+- Show T1: 200 concurrent attempts race for the last unit; exactly one wins (1 × 201, 199 × 409)
+  (`audit/test-results/phase10/final-20261123T165033Z/evidence/phase1/T1-last-unit.json`).
+- Show T4: sorted lock order means 0 deadlocks; the negative control produces 55–75 across the recorded runs, 72 in
+  the final run (`audit/test-results/phase10/final-20261123T165033Z/evidence/phase1/T4-negative-control-arbitrary-order.json`).
 - Invariants I1–I7 run after every test and load run (`pnpm invariants`).
 
 **3. Events without losing anything (3 min).**

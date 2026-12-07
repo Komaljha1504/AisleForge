@@ -2,7 +2,7 @@
 
 Legend: **Not started · In progress · Blocked · Implemented** (code exists) **· Tested** (automated tests pass)
 **· Verified** (tested end-to-end in the target environment with invariants).
-Last updated: 2026-11-22 (Phases 2, 4, 6, 7, 8 and 9 recorded; Phase 10 final validation pending). The
+Last updated: 2026-12-07 (Phase 10 final validation done on 2026-11-23, see `FINAL_VALIDATION_REPORT.md`). The
 requirement-level acceptance view is `PROJECT_COMPLETION_MATRIX.md`.
 
 ## Engineering review items (2026-11-21)

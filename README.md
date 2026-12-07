@@ -1,5 +1,7 @@
 # AisleForge — Intelligent Retail Fulfillment & Resilience Platform
 
+[![ci](https://github.com/Komaljha1504/AisleForge/actions/workflows/ci.yml/badge.svg)](https://github.com/Komaljha1504/AisleForge/actions/workflows/ci.yml)
+
 A multi-store retail fulfilment system built for **correctness under concurrency and failure**. Its main parts:
 
 - transactional inventory reservation in PostgreSQL;
@@ -45,13 +47,13 @@ $env:SEED_PASSWORD = '…'; pnpm tsx tools/smoke/compose-smoke.ts    # 10-step e
 Kubernetes (kind + Helm): [docs/deployment/KUBERNETES.md](docs/deployment/KUBERNETES.md). Docker details, secrets
 and backups: [docs/deployment/DOCKER.md](docs/deployment/DOCKER.md).
 
-## Test it
+## How to run the tests
 
 Requirements: Node ≥ 22.12, pnpm 10, and Docker for the container suites.
 
 ```bash
 pnpm install
-pnpm typecheck && pnpm lint && pnpm format:check
+pnpm typecheck && pnpm lint && pnpm format:check   # static checks
 pnpm test            # unit + db: real PostgreSQL 18 (embedded, or TEST_DATABASE_URL)
 docker compose up -d kafka redis
 pnpm test:kafka      # Kafka + Redis integration and failure tests (real broker; stops and starts containers)
