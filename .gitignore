@@ -13,3 +13,7 @@ playwright-report/
 test-results/
 !audit/test-results/
 __pycache__/
+
+# Editor folders
+.vscode/
+.idea/
