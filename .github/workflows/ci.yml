@@ -150,6 +150,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: evidence-e2e, path: ci-evidence, if-no-files-found: ignore }
+      - name: Upload the Playwright report, plus traces and screenshots of any failure
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            /tmp/aisleforge-e2e/report.json
+            /tmp/aisleforge-e2e/playwright-output
+          if-no-files-found: ignore
 
   images:
     runs-on: ubuntu-24.04
