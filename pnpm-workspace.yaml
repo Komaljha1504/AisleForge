@@ -8,8 +8,3 @@ onlyBuiltDependencies:
   - '@embedded-postgres/windows-x64'
   - '@embedded-postgres/linux-x64'
   - '@confluentinc/kafka-javascript'
-
-# Security overrides (AF-12): @confluentinc/kafka-javascript 1.11.x still asks for tar 7, which has high advisories
-# fixed only in tar 8. tar is used at install time to unpack the prebuilt librdkafka binary.
-overrides:
-  tar: '>=8.1.4'
