@@ -94,8 +94,15 @@ test('offline picking survives a real browser restart and synchronizes exactly o
   await expect.poll(() => pendingCount(page)).toBe(3);
 
   // ---- reconnect: session confirmed with the server, queue uploaded ----------------------------------------
+  const reconnectedAt = Date.now();
   await ctx.setOffline(false);
   await expect.poll(() => pendingCount(page), { timeout: 60_000 }).toBe(0);
+  // Sync status UI: the counter reads "0 pending", and the last-sync time belongs to this sync. A sync from before
+  // the outage would be older than the time since reconnecting; "never" fails the pattern.
+  await expect(page.getByTestId('pending-count')).toHaveText('0 pending');
+  await expect(page.getByTestId('last-sync')).toHaveText(/^Last sync \d+s ago$/, { timeout: 30_000 });
+  const lastSyncAge = Number((await page.getByTestId('last-sync').innerText()).match(/\d+/)![0]);
+  expect(lastSyncAge).toBeLessThanOrEqual(Math.ceil((Date.now() - reconnectedAt) / 1000) + 1);
   const ops = await sql<{ op_type: string; status: string }>(
     'SELECT op_type, status FROM sync_ops WHERE task_id = $1 ORDER BY seq',
     [taskId],

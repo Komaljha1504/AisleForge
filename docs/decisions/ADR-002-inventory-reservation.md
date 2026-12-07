@@ -73,7 +73,7 @@ line records `picked_qty`/`short_qty`. A recount (Phase 4) can restore stock thr
 | T1 last unit, 200 / 200 / 500 concurrent                 | exactly 1 / 10 / 10 orders, 0 oversell, I1–I4 PASS                                          |
 | T2 100 concurrent duplicates                             | 1 order, 99 replays, 1 outbox event                                                         |
 | T4 1000 orders × 5 lines, 20 hot SKUs, concurrency 100   | **0 deadlocks**, 1000/1000 committed, 119 orders/s, **p99 5.3 s** (lock convoy — see below) |
-| T4 negative control (arbitrary order)                    | 55 deadlocks: the test can detect the failure                                               |
+| T4 negative control (arbitrary order)                    | 55 deadlocks (55–75 across all recorded runs): the test can detect the failure              |
 | T7 expiry vs pick, 300 races                             | exactly one winner each (226 expire / 74 pick), 0 anomalies                                 |
 | Property test, 100 programs, 1020 ops, concurrent groups | invariants held after every program                                                         |
 

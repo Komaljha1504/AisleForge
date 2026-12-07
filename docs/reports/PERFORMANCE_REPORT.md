@@ -68,7 +68,7 @@ after every run, including the overloaded ones.**
 | Longest open transaction | —                                                  | ~1.1 s                             |
 | Orders-pool queue (max)  | —                                                  | **121** waiting for 10 connections |
 | API CPU                  | —                                                  | **99 %** (1-CPU limit)             |
-| Deadlocks                | 0 (negative control: 55–63)                        | 0                                  |
+| Deadlocks                | 0 (negative control: 55–75; 72 in final run)       | 0                                  |
 
 **Conclusion.**
 
